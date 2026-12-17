@@ -191,6 +191,43 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
   text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px 10px;min-height:48px;
   display:inline-flex;align-items:center}
 </style>
+
+<style>
+/* efeitos: carrossel, comparador fosca/polida, microanimacoes */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .35s ease,box-shadow .35s ease;animation:cardIn .55s ease both}
+.card:hover,.card:active{transform:translateY(-5px);box-shadow:0 18px 36px rgba(247,188,208,.16)}
+.card-img img{transition:transform .6s ease}
+.card:hover .card-img img{transform:scale(1.05)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-photos img{animation:cardIn .8s ease both}
+.hero-photos img:nth-child(2){animation-delay:.12s}.hero-photos img:nth-child(3){animation-delay:.24s}
+.btn{transition:transform .25s ease,filter .25s ease}.btn:hover,.btn:active{transform:translateY(-2px);filter:brightness(1.05)}
+.destaques{padding:54px 0 8px}
+.carrossel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrossel::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(78vw,320px);scroll-snap-align:start;background:var(--card);color:#1c1c20;border-radius:20px;overflow:hidden;text-decoration:none}
+.slide img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.slide-body{padding:14px 16px 16px}.slide-body b{display:block;font-size:15.5px;line-height:1.35;min-height:42px}
+.slide-body span{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:#a63d63}
+.slide-body small{display:block;color:#8a877f;margin-top:4px}
+.acabamento{padding:54px 0 8px}
+.acab-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){.acab-grid{grid-template-columns:1fr}}
+.comparador{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#fbe9f0;touch-action:pan-y;user-select:none}
+.comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.comp-fosco{filter:grayscale(.85) contrast(.82) brightness(1.06) blur(.6px)}
+.comp-polido{filter:saturate(1.25) contrast(1.12) brightness(1.05);clip-path:inset(0 0 0 var(--pos,50%))}
+.comp-brilho{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);clip-path:inset(0 0 0 var(--pos,50%));pointer-events:none}
+.comp-linha{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.45);transform:translateX(-50%);pointer-events:none}
+.comp-alca{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#111;color:#fcdce7;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 22px rgba(0,0,0,.35);pointer-events:none}
+.comp-rotulo{position:absolute;top:14px;background:rgba(10,10,12,.78);color:#fdf6f8;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.comp-rotulo.fosco{left:14px}.comp-rotulo.polido{right:14px}
+.comparador input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comp-nota{color:var(--muted);font-size:13.5px;margin-top:12px;line-height:1.55}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.hero-photos img{animation:none}.card:hover{transform:none}}
+</style>
 </head>
 <body>
 
@@ -247,6 +284,39 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 40p
       <div><b>Catálogo completo</b><span>todas as peças em estoque</span></div>
     </div>
   </div>
+
+
+  <section class="destaques" id="destaques" aria-label="Peças em destaque">
+    <div class="wrap">
+      <p class="eyebrow">Destaques</p>
+      <h2>Passando pela <em>vitrine</em></h2>
+      <div class="carrossel" id="carrossel" aria-label="Carrossel de peças em destaque — arraste ou toque para pausar"></div>
+    </div>
+  </section>
+
+  <section class="acabamento" id="acabamento">
+    <div class="wrap acab-grid">
+      <div>
+        <p class="eyebrow">Acabamento</p>
+        <h2>Fosca ou <em>polida</em>, você escolhe</h2>
+        <p class="lead" style="margin-top:18px">Arraste o controle para comparar os dois acabamentos. A fosca tem brilho suave e discreto; a polida reflete a luz e chama mais atenção. Na dúvida, chame a loja no WhatsApp e veja as opções das peças reais.</p>
+        <a class="btn btn-gold wa-link" style="margin-top:24px" href="https://wa.me/5585991613986?text=Ol%C3%A1!%20Vim%20pela%20vitrine%20da%20Sol%20Pratas%20925%20e%20quero%20saber%20sobre%20acabamento%20fosco%20e%20polido.">Perguntar no WhatsApp</a>
+      </div>
+      <div>
+        <div class="comparador" id="comparador">
+          <img class="comp-fosco" id="compFosco" alt="Aliança em prata com acabamento fosco — imagem ilustrativa">
+          <img class="comp-polido" id="compPolido" alt="" aria-hidden="true">
+          <div class="comp-brilho"></div>
+          <span class="comp-rotulo fosco">Fosca</span>
+          <span class="comp-rotulo polido">Polida</span>
+          <div class="comp-linha"></div>
+          <div class="comp-alca" aria-hidden="true">&#8596;</div>
+          <input type="range" id="compRange" min="0" max="100" value="50" aria-label="Comparar acabamento fosco e polido">
+        </div>
+        <p class="comp-nota">Imagem ilustrativa do acabamento. As peças reais, com foto e preço, estão na vitrine abaixo.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="vitrine">
     <div class="wrap">
@@ -565,6 +635,60 @@ document.addEventListener("click", function(e){
 document.getElementById("busca").addEventListener("input", render);
 document.getElementById("ordem").addEventListener("change", render);
 render();
+</script>
+
+<script>
+(function(){
+  /* carrossel de destaques com fotos reais ja embutidas */
+  var refs=["0108411","0217021","1206591","0700901","0801411","0303041","0105141","1206761"];
+  var car=document.getElementById("carrossel");
+  refs.forEach(function(ref){
+    var p=PRODUTOS.filter(function(x){return x.ref===ref;})[0];
+    if(!p||!FOTOS[ref])return;
+    var msg="Olá! Vim pela vitrine da Sol Pratas 925 e quero esta peça: "+p.name+" (ref. "+p.ref+") — "+(p.lo<p.hi?moeda(p.lo)+" a "+moeda(p.hi):moeda(p.lo))+". Está disponível?";
+    var a=document.createElement("a");
+    a.className="slide wa-link";
+    a.href="https://wa.me/5585991613986?text="+encodeURIComponent(msg);
+    if(!MOVEL){a.target="_blank";a.rel="noopener";}
+    a.innerHTML='<img src="'+FOTOS[ref]+'" alt="'+p.name+' em prata 925" loading="lazy" width="400" height="400">'+
+      '<div class="slide-body"><b>'+p.name+'</b><span>'+precoTexto(p)+'</span><small>Ref. '+p.ref+' · toque para pedir no WhatsApp</small></div>';
+    car.appendChild(a);
+  });
+  var pausado=false,retomar=null;
+  function pausar(){pausado=true;clearTimeout(retomar);retomar=setTimeout(function(){pausado=false;},4000);}
+  ["pointerdown","touchstart","mouseenter","wheel"].forEach(function(ev){car.addEventListener(ev,pausar,{passive:true});});
+  var semMovimento=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!semMovimento)setInterval(function(){
+    if(pausado||document.hidden)return;
+    var passo=car.querySelector(".slide")?car.querySelector(".slide").offsetWidth+16:320;
+    if(car.scrollLeft+car.clientWidth>=car.scrollWidth-10)car.scrollTo({left:0,behavior:"smooth"});
+    else car.scrollBy({left:passo,behavior:"smooth"});
+  },3200);
+
+  /* comparador fosca x polida */
+  var comp=document.getElementById("comparador"),range=document.getElementById("compRange");
+  var foto=FOTOS["0102951"]||FOTOS["0105141"];
+  document.getElementById("compFosco").src=foto;
+  document.getElementById("compPolido").src=foto;
+  function pos(v){comp.style.setProperty("--pos",v+"%");range.value=v;}
+  range.addEventListener("input",function(){pos(range.value);});
+  comp.addEventListener("pointermove",function(e){
+    if(e.pointerType==="mouse"&&e.buttons===0)return;
+    var r=comp.getBoundingClientRect();
+    pos(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)));
+  });
+  pos(50);
+
+  /* microanimacoes ao rolar */
+  var alvos=document.querySelectorAll("section,.strip,.hero-facts");
+  if("IntersectionObserver" in window&&!semMovimento){
+    alvos.forEach(function(el){el.classList.add("reveal");});
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");obs.unobserve(e.target);}});
+    },{threshold:.08});
+    alvos.forEach(function(el){obs.observe(el);});
+  }
+})();
 </script>
 </body>
 </html>
